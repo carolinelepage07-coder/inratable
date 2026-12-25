@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#7A1F3D">
+<meta name="apple-mobile-web-app-title" content="Inratable">
+<title>Inratable</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" sizes="512x512" href="icone-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F0E3;--card:#FFFCF6;--ink:#3B1220;--soft:#74605F;--line:#E4D6C1;--red:#7A1F3D;--blue:#D3E3F2;--blued:#24527A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:24px 16px 60px}
+.logo{display:block;width:72px;height:72px;border-radius:18px;overflow:hidden;margin-bottom:16px}.logo svg{display:block}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.15}
+h1{font-size:32px;color:var(--red)}h2{font-size:20px;margin:30px 0 10px}
+p{margin:8px 0 18px;color:var(--soft)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blued);outline-offset:2px}
+.btn{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;padding:12px 16px}
+.btn.alt{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn.take{background:var(--blue);color:var(--blued)}
+.btn:disabled{opacity:.55}
+.txt{border:0;background:none;color:var(--red);font-weight:700;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.person{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:62px;padding:12px 16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.person b{font:600 19px Fredoka,system-ui,sans-serif;overflow-wrap:anywhere}.person span{color:var(--soft);font-size:14.5px;white-space:nowrap;margin-left:12px}
+.wish .d{color:var(--soft);white-space:pre-wrap}
+.wish a{color:var(--blued);font-weight:700;display:inline-block;padding:8px 0}
+.wish .btn{margin-top:10px}
+.state{margin-top:10px;font-weight:700;color:var(--soft)}.state.mine{color:var(--blued)}
+label{display:block;font-weight:700;margin-bottom:14px}label i{font-style:normal;font-weight:400;color:var(--soft)}
+input,textarea{width:100%;margin-top:5px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:400}
+dialog{width:min(480px,calc(100% - 24px));border:0;border-radius:20px;padding:22px 18px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(59,18,32,.5)}dialog h2{margin:0 0 16px}dialog .btn+.btn{margin-top:8px}
+.alert{background:var(--blue);color:var(--blued);border-radius:14px;padding:14px 16px;margin-top:16px;overflow-wrap:anywhere}.alert b{display:block}.alert .txt{display:block;color:inherit;padding-bottom:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EADFCB;border-radius:14px;padding:4px;margin-bottom:18px}.tabs button{border:0;background:none;border-radius:11px;min-height:44px;font-weight:700;font-size:15px}.tabs button[aria-pressed=true]{background:var(--card);color:var(--red)}
+.code{font-size:26px!important;letter-spacing:.45em;text-align:center}.err{color:#A92B36;font-weight:700;margin-bottom:10px}.err:empty{display:none}
+.hero{padding:14px 0 4px}.hero h1{font-size:34px}
+.hero .say{font:700 31px/1.25 Caveat,"Bradley Hand","Segoe Print",cursive;color:var(--ink);margin:18px 0 26px}
+.hero .who{display:inline-block;font-size:52px;line-height:1;color:#A92B36;border:3px solid #A92B36;border-radius:50%;padding:12px 26px 15px;margin:8px 0 10px -4px;transform:rotate(-4deg);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.hero s{color:var(--soft);text-decoration-thickness:3px;text-decoration-color:#A92B36}
+@keyframes pop{from{transform:rotate(-14deg) scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero .who{animation:none}}
+.sheet{position:relative;margin:10px -16px 0;padding:26px 14px 34px 36px;background:linear-gradient(90deg,transparent 23px,#DDA9A6 23px 24.5px,transparent 24.5px),repeating-linear-gradient(#FFFDF7 0 31px,#E3E6EA 31px 32px);box-shadow:0 8px 26px rgba(59,18,32,.13);font-family:"Patrick Hand","Bradley Hand","Segoe Print",cursive;font-size:18px;line-height:1.25}
+@media(min-width:560px){.sheet{margin:10px 0 0;border-radius:4px}}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cap h1{font:700 42px/1.05 Caveat,"Bradley Hand","Segoe Print",cursive;color:#A92B36;transform:rotate(-2deg);overflow-wrap:anywhere}
+.cap svg{flex:none;width:40px;height:40px;transform:rotate(10deg)}
+.sheet>p{color:var(--ink);margin:6px 0 24px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:30px 16px;align-items:start}
+.wish{min-width:0;overflow-wrap:anywhere}.wish:nth-child(even){margin-top:16px}
+.pic{position:relative;display:block;width:100%;padding:7px;margin:0 0 12px;background:#fff;border:0;border-radius:2px;box-shadow:0 3px 9px rgba(59,18,32,.2);transform:rotate(-1.8deg)}
+.pic:after{content:"";position:absolute;top:-10px;left:50%;width:62px;height:19px;margin-left:-31px;background:#EBDD97;opacity:.85;transform:rotate(-1deg)}
+.wish:nth-child(even) .pic{transform:rotate(2deg)}
+.wish:nth-child(4n+2) .pic:after{background:#EDB3C1}.wish:nth-child(4n+3) .pic:after{background:#A9CDE8}.wish:nth-child(4n) .pic:after{background:#B9DDAE}
+.pic img{display:block;width:100%;max-height:210px;object-fit:contain}
+.pic.none{height:120px;color:var(--red);background:#FFFDF7;outline:2px dashed #D9C7AE;outline-offset:-9px}
+.wish .t{font-size:20px;color:var(--ink)}
+.price{display:inline-block;font:700 27px/1 Caveat,"Bradley Hand",cursive;color:#A92B36;border:2px solid #A92B36;border-radius:50%;padding:7px 15px 8px;margin:8px 0 4px -3px;transform:rotate(-2deg)}
+.wish .btn{min-height:46px;padding:8px;font-family:Nunito,system-ui,sans-serif;font-size:15px}
+.wish .btn+.btn{margin-top:8px}.wish .btn.alt{background:#FFFDF7}
+.prio{--c:#8B7A76;margin:6px 0 2px}.p1{--c:#3F6F94}.p2{--c:#2F7355}.p3{--c:#8A6500}.p4{--c:#BD5318}.p5{--c:#A92B36}
+.hs{display:flex;max-width:170px;margin:0 -1px}
+.hs button,.hs i{flex:1;border:0;background:none;padding:14px 1px;height:42px}.hs i{padding:6px 1px;height:26px}
+.hs button:before,.hs i:before,.scale label:before{content:"";display:block;height:14px;background:#EADFCF;transition:background .2s}
+.hs :first-child:before,.scale label:first-child:before{border-radius:9px 0 0 9px}.hs :last-child:before,.scale label:last-child:before{border-radius:0 9px 9px 0}
+.hs .on:before{background:var(--c)}
+.pl{display:inline-block;color:var(--c);font:700 14.5px/1.25 Nunito,system-ui,sans-serif}.p5 .pl{background:var(--c);color:#fff;border-radius:8px;padding:4px 10px;transform:rotate(-2deg)}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;--c:#EADFCF}
+.scale label{position:relative;margin:0;padding:11px 0;cursor:pointer}.scale label:before{height:24px}
+.scale input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scale:has(.s1 :checked){--c:#3F6F94}.scale:has(.s2 :checked){--c:#2F7355}.scale:has(.s3 :checked){--c:#8A6500}.scale:has(.s4 :checked){--c:#BD5318}.scale:has(.s5 :checked){--c:#A92B36}
+.scale label:has(:checked):before,.scale label:has(~label :checked):before{background:var(--c)}.scale label:has(:focus-visible){outline:3px solid var(--blued);outline-offset:0;border-radius:8px}
+#pt{min-height:22px;margin:7px 0 0;color:var(--ink);font-weight:700}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shots .pick{min-height:64px;text-align:center;font-size:15.5px;margin:0}#pk:empty{display:none}#pk{display:flex;justify-content:center;margin-bottom:10px}#pk img{max-width:100%;max-height:190px;border-radius:8px}
+.promo{display:inline-block;background:#2F5F47;color:#fff;font:700 14.5px/1.25 Nunito,system-ui,sans-serif;padding:5px 10px;border-radius:8px;margin:6px 0}
+.wish .txt{font-family:Nunito,system-ui,sans-serif;font-size:15px}
+.budget{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 4px}
+.budget b{display:block;margin-bottom:6px}.budget div{display:flex;align-items:center;gap:8px}.budget input{margin:0;min-width:0;flex:1;text-align:center;padding:9px 6px}.budget .txt{padding:6px 0 0;min-height:36px}
+.sub{grid-column:1/-1;margin:6px 0 -12px;font-size:19px;color:#A92B36}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;min-height:92px;padding:10px;border:2px dashed #CDBBA2;border-radius:14px;background:var(--card);color:var(--red);cursor:pointer;margin-bottom:4px}
+.pick:focus-within{outline:3px solid var(--blued)}.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.pick img{max-width:100%;max-height:190px;border-radius:8px;display:block}
+.big{display:block;width:100%;max-height:70vh;object-fit:contain;margin-bottom:14px}
+.demo{background:var(--blue);color:var(--blued);text-align:center;padding:8px;font-size:14px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%}
+#toast.on{opacity:1}
+</style></head><body>
+<div id="demo"></div><main id="app"><p>Chargement…</p></main><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+const CONFIG={apiKey:"AIzaSyBxxEduhj2gHL7C8-_4reRKTKmNYtdJS4E",authDomain:"inratable.firebaseapp.com",projectId:"inratable",storageBucket:"inratable.firebasestorage.app",messagingSenderId:"196937239807",appId:"1:196937239807:web:95ff17189ba7a0881c50ca"};
+const DEMO=!/(^|\.)(netlify\.app|github\.io)$/.test(location.hostname);
+const $=s=>document.querySelector(s),app=$("#app"),dlg=$("#dlg");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove("on"),2600)};
+const link=u=>{u=(u||"").trim();if(!u)return"";if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);return x.hostname.includes(".")?x.href:""}catch(e){return""}};
+const LOGO='<span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" fill="#7A1F3D"/><g fill="none" stroke="#D3E3F2" stroke-width="10" stroke-linejoin="round"><path d="M90 62C78 34 48 34 50 50C51 60 70 63 90 62Z"/><path d="M90 62C102 34 132 34 130 50C129 60 110 63 90 62Z"/></g><rect x="44" y="82" width="92" height="62" rx="9" fill="#F7F0E3"/><rect x="36" y="62" width="108" height="25" rx="8" fill="#FFFCF6"/><path d="M90 134C70 120 66 112 66 105C66 97 72 93 78 93C84 93 88 96 90 101C92 96 96 93 102 93C108 93 114 97 114 105C114 112 110 120 90 134Z" fill="#7A1F3D"/></svg></span>';
+const STAR=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 24.5 15 36 15.8 27 23.2 30 35 20 28.5 10 35 13 23.2 4 15.8 15.5 15Z" fill="none" stroke="#C9A227" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
+const tidy=p=>(p||"").replace(/(\d)\s*([.,])\s*(?=\d)/g,"$1$2").trim();
+const euro=p=>/^\d+([.,]\d+)?$/.test(tidy(p))?tidy(p)+" €":tidy(p);
+const okPic=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p||"")?p:"";
+const PRIO=["","Petit plaisir","Ça me plairait","J’aimerais bien","J’en rêve","À tout prix !"];
+const lv=w=>Math.min(5,Math.max(0,Math.round(+w.prio)||0));
+const byPrio=(x,y)=>lv(y)-lv(x)||x.at-y.at;
+// Jauge à 5 crans : sur ma liste les crans se touchent ; chez les autres ils sont seulement affichés
+const gauge=(w,own)=>{const n=lv(w);if(!n&&!own)return"";
+  return`<div class="prio p${n}"><span class="hs"${own?` role="group" aria-label="Priorité de ${esc(w.title)}"`:' aria-hidden="true"'}>${[1,2,3,4,5].map(i=>own?`<button type="button" data-a="prio" data-id="${esc(w.id)}" data-n="${i}" class="${i<=n?"on":""}" aria-pressed="${i===n}" aria-label="${i} sur 5, ${PRIO[i]}"></button>`:`<i class="${i<=n?"on":""}"></i>`).join("")}</span><span class="pl">${n?PRIO[n]:"À quel point ?"}</span></div>`};
+let pic="",bmin="",bmax="";
+const num=x=>{x=String(x).replace(/[\s\u00a0\u202f]/g,"").replace(",",".");return x===""||isNaN(x)?null:+x};
+// « 40 € », « 1 200 € », « 20 à 30 € » → [mini, maxi]
+const range=p=>{const m=tidy(p).replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g,"$1").match(/\d+(?:[.,]\d+)?/g);if(!m)return null;const v=m.slice(0,2).map(num);return[Math.min(...v),Math.max(...v)]};
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const im=new Image();im.src=url;await im.decode();
+    for(const[m,q]of[[800,.78],[640,.7],[480,.6]]){const k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k)||1;c.height=Math.round(im.naturalHeight*k)||1;
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",q);if(d.length<290000)return d}
+    throw Error("photo trop lourde")}finally{URL.revokeObjectURL(url)}
+}
+function showPic(){$("#pk").innerHTML=pic?`<img src="${pic}" alt="Photo choisie">`:"";$("#px").hidden=!pic}
+const hero=()=>`<div class="hero">${LOGO}<h1>Bienvenue sur Inratable</h1><div class="say">Pour n’avoir que des<br><span class="who"${$(".hero")?' style="animation:none"':""}>Whooo !</span><br>et jamais des <s>Ahhhh…</s></div></div>`;
+// Chaque liste a une clé secrète de 24 caractères. #i<clé> = invitation, #p<clé> = suivi des promos ou liste à rattacher à un compte, #<clé> = ancien lien de groupe
+let me=null,myName="",mode=null,tab="up",cand=null,oob=null,resetMail="",inv=null,fam=null,grp=[],view=null,members=[],wishes=[],store,ready=false;
+const HEX=/^([ip]?)([a-f0-9]{24})$/;
+
+function memStore(){
+  const K=c=>c.repeat(24),L={[K("b")]:{name:"Maman",f:{},w:[]},[K("c")]:{name:"Papa",f:{},w:[]}},F={[K("d")]:{m:[{id:K("b"),name:"Maman"}],w:[]}};
+  L[K("b")].w=[{id:"1",owner:K("b"),title:"Un plaid tout doux",note:"Plutôt crème, grande taille",price:"40 €",link:"",at:1},{id:"2",owner:K("b"),title:"Un livre de recettes",note:"",price:"25 €",link:"",at:2,by:K("c")}];
+  const all=()=>Object.values(L).flatMap(l=>l.w),sync=()=>{if(!me||!L[me])return;const ids=Object.keys(L[me].f);members=[me,...ids].map(id=>({id,name:L[id].name}));wishes=members.flatMap(m=>L[m.id].w);ready=true;render()};
+  const U={};let S=null;const E=c=>Object.assign(Error(c),{code:"auth/"+c});
+  return{L,F,U,real:()=>!!S,signUp:async(m,c)=>{if(U[m])throw E("email-already-in-use");S=U[m]={uid:m,code:c}},signIn:async(m,c)=>{if(U[m]?.code!==c)throw E("invalid-credential");S=U[m]},signOut:async()=>{S=null},reset:async()=>{},checkReset:async()=>"essai@exemple.fr",doReset:async(o,c)=>{U["essai@exemple.fr"]={...U["essai@exemple.fr"],uid:"essai@exemple.fr",code:c}},
+    myList:async()=>S.list||null,setMyList:async id=>{S.list=id},claim:async id=>{L[id].uid=S.uid},getList:async id=>L[id]||null,createList:async(id,name,mine)=>{L[id]??={name,f:{},w:[],...(mine?{uid:S.uid}:{})}},
+    link:async(a,b)=>{L[a.id].f[b.id]=1;L[b.id].f[a.id]=1;sync()},unlink:async(a,b)=>{delete L[a].f[b];delete L[b].f[a];sync()},watch:sync,
+    save:async w=>{const o=all().find(x=>x.id===w.id);o?Object.assign(o,w):L[w.owner].w.push(w);sync()},
+    take:async(id,who,bought)=>{const w=all().find(x=>x.id===id);if(who&&w.by!==who&&(w.by||w.gone))return false;w.by=who;w.bought=!!bought;sync();return true},
+    group:async f=>F[f]?F[f].m:null,groupAdd:async(f,m)=>{F[f].m.push(m)},groupWishes:async f=>F[f].w,copy:async w=>{if(!all().some(x=>x.id===w.id))L[w.owner].w.push(w)}};
+}
+async function fireStore(){
+  for(const n of["app","auth","firestore"])await new Promise((ok,ko)=>{const s=document.createElement("script");s.src=`https://www.gstatic.com/firebasejs/10.12.5/firebase-${n}-compat.js`;s.onload=ok;s.onerror=ko;document.head.append(s)});
+  // Instance à part : ne touche pas à la session de l'ancienne version
+  const fa=firebase.initializeApp(CONFIG,"famille"),au=fa.auth();au.languageCode="fr";
+  await new Promise(r=>{const u=au.onAuthStateChanged(()=>{u();r()})});if(!au.currentUser)await au.signInAnonymously();
+  // Firebase veut au moins 6 caractères : le code à 4 chiffres est doublé (2749 -> 27492749)
+  const pw=c=>c+c,uid=()=>au.currentUser.uid;
+  const db=fa.firestore(),D=id=>db.collection("lists").doc(id),W=(o,id)=>D(o).collection("wishes").doc(id),G=f=>db.collection("families").doc(f),own=id=>wishes.find(w=>w.id===id).owner;
+  const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+  return{real:()=>!!au.currentUser&&!au.currentUser.isAnonymous,signUp:(m,c)=>au.createUserWithEmailAndPassword(m,pw(c)),signIn:(m,c)=>au.signInWithEmailAndPassword(m,pw(c)),signOut:()=>au.signOut(),
+    reset:m=>au.sendPasswordResetEmail(m),checkReset:o=>au.verifyPasswordResetCode(o),doReset:(o,c)=>au.confirmPasswordReset(o,pw(c)),
+    myList:async()=>{const d=await db.collection("users").doc(uid()).get();return d.exists?d.data().list:null},setMyList:id=>db.collection("users").doc(uid()).set({list:id}),claim:id=>D(id).update({uid:uid()}),
+    getList:async id=>{const d=await D(id).get();return d.exists?d.data():null},
+    createList:async(id,name,mine)=>{if(!(await D(id).get()).exists)await D(id).set(mine?{name,uid:uid()}:{name})},
+    link:(a,b)=>{const t=db.batch(),at=Date.now();t.set(D(a.id).collection("friends").doc(b.id),{name:b.name,at});t.set(D(b.id).collection("friends").doc(a.id),{name:a.name,at});return t.commit()},
+    unlink:(a,b)=>{const t=db.batch();t.delete(D(a).collection("friends").doc(b));t.delete(D(b).collection("friends").doc(a));return t.commit()},
+    watch(){const subs={},data={};let a=0,b=0;const go=()=>{wishes=Object.entries(data).flatMap(([owner,l])=>l.map(w=>({...w,owner})));ready=a&&b;render()};
+      const sub=(id,ko)=>subs[id]=D(id).collection("wishes").onSnapshot(s=>{data[id]=rows(s);if(id===me)b=1;go()},ko);
+      sub(me,fail);
+      D(me).collection("friends").onSnapshot(s=>{const f=rows(s);members=[{id:me,name:myName},...f];a=1;
+        for(const m of f)if(!subs[m.id])sub(m.id,console.error);
+        for(const id in subs)if(!members.some(m=>m.id===id)){subs[id]();delete subs[id];delete data[id];if(view===id)view=null}go()},fail)},
+    save:({id,...w})=>W(w.owner||own(id),id).set(w,{merge:true}),
+    take:(id,who,bought)=>{const r=W(own(id),id);return db.runTransaction(async t=>{const d=(await t.get(r)).data();if(who&&d.by!==who&&(d.by||d.gone))return false;t.update(r,{by:who,bought:!!bought});return true})},
+    group:async f=>(await G(f).get()).exists?rows(await G(f).collection("members").get()):null,
+    groupAdd:(f,{id,...m})=>G(f).collection("members").doc(id).set(m),
+    groupWishes:async f=>rows(await G(f).collection("wishes").get()),
+    copy:async({id,...w})=>{const r=W(w.owner,id);if(!(await r.get()).exists)await r.set(w)}};
+}
+const fail=()=>{app.innerHTML=`<h1>Inratable</h1><p>Impossible de charger la page. Vérifie ta connexion, puis réessaie.</p><button class="btn" onclick="location.reload()">Réessayer</button>`};
+const nm=id=>(members.find(m=>m.id===id)||{}).name||"?";
+const live=id=>wishes.filter(w=>w.owner===id&&!w.gone).sort(byPrio);
+
+async function boot(){
+  if(DEMO)$("#demo").innerHTML='<div class="demo">Aperçu avec des exemples, rien n’est enregistré</div>';
+  const h=location.hash.slice(1);if(!DEMO&&h&&!HEX.test(h))return location.replace("https://inratable.netlify.app/ancienne/#"+h);
+  try{store=DEMO?memStore():await fireStore();await route()}catch(e){console.error(e);fail()}
+}
+async function open(id){const l=await store.getList(id);if(!l)return false;me=id;myName=l.name;return true}
+async function route(){
+  const [,k,id]=location.hash.slice(1).match(HEX)||[],P=new URLSearchParams(location.search);mode=null;view=null;
+  if(SUIVI){if(k==="p"&&await open(id))return store.watch();return fail()}
+  if(P.get("mode")==="resetPassword"&&P.get("oobCode")){oob=P.get("oobCode");mode="reset";try{resetMail=await store.checkReset(oob)}catch(e){resetMail=""}return screens()}
+  me=null;if(store.real()){const l=await store.myList();if(l)await open(l)}
+  if(k==="i"&&id!==me){const l=await store.getList(id);if(l){inv={id,name:l.name};mode="invite"}}
+  if(id&&!k){grp=await store.group(id);if(grp){fam=id;mode="group"}}
+  // Une liste faite avant les comptes sur cet appareil : on la rattache au nouveau compte
+  if(!me){const f=fam||ls("inr_fam"),c=k==="p"?id:ls("inr_liste")||(f&&ls("inr_me_"+f));cand=null;
+    if(c){const l=await store.getList(c);if(l&&!l.uid)cand={id:c,name:l.name};else if(!l){const g=(fam?grp:f?await store.group(f):null)||[],m=g.find(m=>m.id===c);if(m){cand=m;if(!fam){fam=f;grp=g;mode??="group"}}}}}
+  if(!me)return screens();
+  if(mode==="group"&&grp.some(m=>m.id===me)){await join();mode=null}
+  if(mode==="invite")ready=false;
+  start()}
+// Après création du compte : reprend la liste existante ou en crée une
+async function attach(name,id){
+  if(!id){id=cand?.id;
+    if(!id&&mode==="group"){const g=grp.find(m=>m.name.toLowerCase()===name.toLowerCase());if(g&&!(await store.getList(g.id))?.uid){id=g.id;name=g.name}}
+    id??=rid();const l=await store.getList(id);if(!l)await store.createList(id,cand?.name||name,true);else await store.claim(id);
+    await store.setMyList(id)}
+  await open(id);cand=null;ls("inr_liste",null);
+  const to=mode==="invite"&&inv.id!==me?inv.id:null;
+  if(mode==="group")await join();else if(to){await store.link({id:me,name:myName},inv);toast("C’est partagé !")}
+  mode=null;clean();view=to;start()}
+// Ancien lien de groupe : chaque prénom devient une vraie liste, reliée à celles des autres
+async function join(){
+  if(!grp.some(m=>m.id===me)){await store.groupAdd(fam,{id:me,name:myName});grp.push({id:me,name:myName})}
+  const w=await store.groupWishes(fam);
+  for(const m of grp){const l=await store.getList(m.id);if(!l)await store.createList(m.id,m.name);
+    if(!l?.uid||m.id===me)for(const x of w)if(x.owner===m.id)await store.copy(x)}
+  if(!ls("inr_ok2_"+fam)){for(const m of grp)if(m.id!==me)await store.link({id:me,name:myName},m);if(!DEMO)ls("inr_ok2_"+fam,"1")}}
+function start(){if(!mode)clean();store.watch()}
+const clean=()=>history.replaceState(null,"",location.pathname);
+const ERR={"auth/email-already-in-use":"Cet e-mail a déjà un compte. Connecte-toi, ou touche « Code oublié ? ».","auth/invalid-email":"Cet e-mail ne semble pas valide.","auth/too-many-requests":"Trop d’essais. Attends quelques minutes, ou touche « Code oublié ? ».","auth/network-request-failed":"Pas de connexion. Réessaie."};
+const errTxt=c=>/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c||"")?"E-mail ou code incorrect. Première fois ici ? Touche « Créer mon compte » au-dessus.":ERR[c]||"Ça n’a pas marché, réessaie.";
+const codeField=(l,n)=>`<label>${l}<input id="cd" type="${n?"text":"password"}" class="code" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="${n?"new-password":"current-password"}" title="4 chiffres"></label>`;
+function screens(){
+  const f=$("#fw");if(f&&[...f.querySelectorAll("input")].some(i=>i.value))return;draw()}
+function draw(mail=""){
+  const n=esc(inv?.name),need=store.real();
+  const nameF=cand?"":`<label>Mon prénom<input id="nw" maxlength="30" required autocomplete="given-name"></label>`;
+  const intro=mode==="invite"?`<h2 style="margin-top:0">${n} te donne accès à sa liste d’envies</h2><p>C’est donnant donnant : si tu acceptes, tu vois la liste de ${n}, et ${n} voit la tienne.</p>`
+    :mode==="group"&&!cand?`<h2 style="margin-top:0">Rejoindre le groupe</h2><p>${grp.length?"Vous verrez vos listes les uns et les autres : "+grp.map(m=>esc(m.name)).join(", ")+".":"Vous verrez vos listes les uns et les autres."}</p>`
+    :cand?`<h2 style="margin-top:0">Ta liste t’attend, ${esc(cand.name)}</h2><p>Crée ton compte pour la protéger et la retrouver partout.</p>`
+    :`<p>Note tes envies, partage ta liste avec qui tu veux, et découvre la leur.</p>`;
+  let form;
+  if(mode==="reset")return void(app.innerHTML=hero()+(resetMail?`<h2 style="margin-top:0">Choisis un nouveau code</h2><p>Pour ${esc(resetMail)}</p><form id="fw" data-k="reset">${codeField("Nouveau code à 4 chiffres",1)}<div class="err" role="alert"></div><button class="btn">Enregistrer</button></form>`:`<h2 style="margin-top:0">Ce lien n’est plus valable</h2><p>Redemande un code depuis « Code oublié ? ».</p><button class="btn" data-a="nope">Revenir à l’accueil</button>`));
+  if(me)form=`<form id="fw" data-k="ok"><div class="err" role="alert"></div><button class="btn">${mode==="group"?"Rejoindre":"Accepter"}</button></form><button class="txt" data-a="nope">Non merci</button>`;
+  else if(need)form=`<form id="fw" data-k="name">${nameF}<div class="err" role="alert"></div><button class="btn">Continuer</button></form><button class="txt" data-a="out">Me déconnecter</button>`;
+  else form=`<div class="tabs"><button data-a="tab" data-id="up" aria-pressed="${tab==="up"}">Créer mon compte</button><button data-a="tab" data-id="in" aria-pressed="${tab==="in"}">Me connecter</button></div>
+  <form id="fw" data-k="${tab}">${tab==="up"?nameF:""}<label>Mon e-mail<input id="em" type="email" required autocomplete="email" autocapitalize="off" maxlength="200" value="${esc(mail)}"></label>${tab==="up"?codeField("Mon code à 4 chiffres",1):codeField("Mon code",0)}<div class="err" role="alert"></div><button class="btn">${tab==="up"?"Créer mon compte":"Me connecter"}</button></form>${tab==="in"?`<button class="txt" data-a="forgot">Code oublié ?</button>`:""}`;
+  app.innerHTML=hero()+intro+form}
+const easy=c=>/^(\d)\1{3}$/.test(c)||"0123456789".includes(c)||"9876543210".includes(c);
+async function account(form){
+  const k=form.dataset.k,name=$("#nw")?.value.trim()||"",code=$("#cd")?.value||"",er=form.querySelector(".err"),mail=($("#em")?.value||"").trim().toLowerCase();btn=form.querySelector(".btn"),lab=btn.textContent;er.textContent="";
+  if($("#nw")&&!name){er.textContent="Il manque ton prénom.";return}
+  if((k==="up"||k==="reset")&&easy(code)){er.textContent="Ce code est trop facile à deviner, choisis-en un autre.";return}
+  try{
+    if(k==="reset"){await store.doReset(oob,code);await store.signIn(resetMail.toLowerCase(),code);clean();toast("Ton nouveau code est enregistré");$("#fw").reset();return await route()}
+    if(k==="ok"){const to=mode==="invite"?inv.id:null;if(mode==="group")await join();else await store.link({id:me,name:myName},inv);toast("C’est partagé !");mode=null;clean();view=to;return ready?render():start()}
+    btn.textContent=k==="in"?"Connexion…":"Un instant…";
+    if(k==="up")await store.signUp(mail,code);if(k==="in")await store.signIn(mail,code);
+    const has=k==="up"?null:await store.myList();
+    if(k==="in"&&!has&&!cand){form.reset();return draw()}
+    await attach(name,has)
+  }catch(x){console.error(x);btn.textContent=lab;if(x.code==="auth/email-already-in-use"){tab="in";draw(mail);$("#fw .err").textContent=errTxt(x.code)}else if(form.isConnected)er.textContent=errTxt(x.code);
+    // compte créé mais liste pas encore prête : on reprend à l'étape du prénom
+    if(k==="up"&&store.real()&&!me){form.reset();draw();$("#fw .err").textContent=errTxt(x.code)}}}
+const SUIVI=new URLSearchParams(location.search).has("promos");
+function suivi(){
+  if(document.activeElement?.name==="promo")return;
+  const l=wishes.filter(w=>!w.gone&&link(w.link)).sort((a,b)=>a.at-b.at);
+  app.innerHTML=`<h1>Suivi des promos</h1><p>${l.length} envie(s) avec un lien. Indique le prix en promo, ou laisse vide s’il n’y en a pas.</p>${l.map(w=>`<form class="budget fp" data-id="${esc(w.id)}"><b>${esc(w.title)}</b>${w.note?esc(w.note)+"<br>":""}Prix noté : ${esc(w.price||"aucun")}<br><a style="overflow-wrap:anywhere" href="${esc(link(w.link))}" target="_blank" rel="noopener noreferrer">${esc(link(w.link))}</a><label style="margin:10px 0 0">Prix promo pour ${esc(w.title)}<input name="promo" maxlength="30" value="${esc(w.promo)}"></label><button class="btn" style="margin-top:8px">Enregistrer</button></form>`).join("")}`}
+function render(){
+  if(!ready)return;
+  if(SUIVI)return suivi();
+  if(mode==="invite"&&members.some(m=>m.id===inv.id)){mode=null;view=inv.id;clean()}
+  if(mode)return screens();
+  view?person():home();
+}
+const sorted=()=>[...members].sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+function home(){
+  const mine=wishes.filter(w=>w.by===me&&w.owner!==me),others=sorted().filter(m=>m.id!==me);
+  const c=id=>{const l=live(id),k=l.length,q=l.filter(w=>w.promo).length;return k?k+(k>1?" idées":" idée")+(q?`, ${q} en promo`:""):"Rien encore"};
+  app.innerHTML=`<div class="row"><h1>Coucou ${esc(nm(me))}</h1></div>
+  ${mine.filter(w=>w.gone).map(w=>`<div class="alert" role="status"><b>${esc(nm(w.owner))} ${w.self?"s’est acheté":"a retiré de sa liste"} : ${esc(w.title)}</b>${w.bought?"Tu l’avais marqué comme acheté.":"Tu l’avais réservé. Plus besoin de l’offrir !"}<button class="txt" data-a="seen" data-id="${esc(w.id)}">J’ai compris</button></div>`).join("")}
+  <h2>Ma liste</h2><button class="person" data-a="open" data-id="${esc(me)}"><b>Mes envies</b><span>${c(me)}</span></button>
+  <h2>Mes proches</h2>${others.map(m=>`<button class="person" data-a="open" data-id="${esc(m.id)}"><b>${esc(m.name)}</b><span>${c(m.id)}</span></button>`).join("")||"<p>Personne pour l’instant.</p>"}
+  <button class="btn" data-a="share">Inviter quelqu’un</button><p style="margin-top:8px">Donnant donnant : la personne voit ta liste, et toi la sienne.</p>
+  ${mine.some(w=>!w.gone)?`<h2>Mes cadeaux à offrir</h2>${mine.filter(w=>!w.gone).map(w=>`<button class="person" data-a="open" data-id="${esc(w.owner)}"><b>${esc(w.title)}</b><span>${esc(nm(w.owner))}, ${w.bought?"acheté":"réservé"}</span></button>`).join("")}`:""}
+  <button class="txt" style="margin-top:26px" data-a="out">Me déconnecter</button>`}
+const cost=w=>range(w.promo)||range(w.price);
+const card=(w,own)=>{const l=link(w.link),ph=okPic(w.photo);return`<article class="wish">${ph?`<button class="pic" data-a="zoom" data-id="${esc(w.id)}" aria-label="Agrandir la photo"><img src="${ph}" alt=""></button>`:own?`<button class="pic none" data-a="edit" data-id="${esc(w.id)}">Ajouter une photo</button>`:""}
+  <div class="t">${esc(w.title)}</div>${gauge(w,own)}${w.note?`<div class="d">${esc(w.note)}</div>`:""}${w.price?`<div><span class="price">${esc(euro(w.price))}</span></div>`:""}${w.promo?`<div><span class="promo">En promo : ${esc(euro(w.promo))}</span></div>`:""}${l?`<div><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Voir le produit</a></div>`:""}
+  ${own?`<button class="txt" data-a="edit" data-id="${esc(w.id)}">Modifier</button><br><button class="txt" style="padding-top:0;text-align:left" data-a="askself" data-id="${esc(w.id)}">Je me le suis acheté</button>`
+  :w.by===me?`<div class="state mine">${w.bought?"Tu l’as acheté":"Tu l’as réservé"}${w.gone?(w.self?", mais "+esc(nm(w.owner))+" se l’est acheté depuis":" (retiré de la liste depuis)"):""}</div>${w.bought||w.gone?"":`<button class="btn take" data-a="buy" data-id="${esc(w.id)}">Je l’ai acheté</button>`}<button class="txt" data-a="free" data-id="${esc(w.id)}">Finalement non</button>`
+  :w.by?`<div class="state">${w.bought?"Déjà acheté par quelqu’un":"Réservé par quelqu’un"}</div>`:`<button class="btn take" data-a="take" data-id="${esc(w.id)}">Je le réserve</button><button class="btn alt" data-a="buy" data-id="${esc(w.id)}">Je l’ai déjà acheté</button>`}</article>`};
+function items(list,own){
+  if(!list.length)return`<p>${own?"Ta liste est vide. Ajoute ta première envie !":"Aucune envie pour l’instant."}</p>`;
+  const lo=num(bmin),hi=num(bmax);
+  if(own||(lo===null&&hi===null))return`<div class="items">${list.map(w=>card(w,own)).join("")}</div>`;
+  const a=lo??0,z=hi??Infinity,mn=Math.min(a,z),mx=Math.max(a,z);
+  const ok=list.filter(w=>{const r=cost(w);return r&&r[1]>=mn&&r[0]<=mx}).sort((x,y)=>cost(x)[0]-cost(y)[0]||byPrio(x,y)),no=list.filter(w=>!cost(w));
+  return`${ok.length?"":"<p>Rien dans ce budget.</p>"}<div class="items">${ok.map(w=>card(w)).join("")}${no.length?`<div class="sub">Sans prix indiqué</div>${no.map(w=>card(w)).join("")}`:""}</div>`}
+function person(){
+  const own=view===me,list=own?live(me):wishes.filter(w=>w.owner===view&&(!w.gone||w.by===me)).sort(byPrio);
+  const who=esc(nm(view)),ae=document.activeElement;
+  if(!own&&ae&&/^b[12]$/.test(ae.id)&&$("#its")){$("#its").innerHTML=items(list,own);$("#nb").hidden=!bmin&&!bmax;return}
+  app.innerHTML=`<button class="txt" data-a="back">Retour</button>
+  ${own?`<button class="btn" data-a="add" style="margin:4px 0 16px">Ajouter une envie</button>`:""}
+  ${own?"":`<div class="budget"><b>Mon budget</b><div>de <input id="b1" inputmode="decimal" maxlength="6" aria-label="Prix minimum" value="${esc(bmin)}"> à <input id="b2" inputmode="decimal" maxlength="6" aria-label="Prix maximum" value="${esc(bmax)}"> €</div><button class="txt" id="nb" data-a="nobud"${bmin||bmax?"":" hidden"}>Tout afficher</button></div>`}
+  <section class="sheet"><div class="cap"><h1>${own?"Ma liste d’envies":"Les envies de "+who}</h1>${STAR}</div>
+  <p>${own?"Voilà ce qui me ferait plaisir. (Tu ne verras jamais si quelqu’un a déjà choisi un cadeau.)":who+" ne voit pas ce que vous réservez."}</p>
+  <div id="its">${items(list,own)}</div></section>${own?"":`<button class="txt" style="margin-top:18px" data-a="askcut">Ne plus partager avec ${who}</button>`}`}
+function form(w){
+  dlg.innerHTML=`<h2>${w?"Modifier":"Une nouvelle envie"}</h2><form id="fe"><div id="pk"></div><div class="shots"><label class="pick">Prendre une photo<input type="file" class="pf" accept="image/*" capture="environment"></label><label class="pick">Choisir une photo<input type="file" class="pf" accept="image/*"></label></div><button type="button" class="txt" id="px" data-a="nopic">Enlever la photo</button><div style="height:10px"></div><label>Quoi ?<input name="title" maxlength="120" required value="${esc(w?.title)}"></label>
+  <fieldset><legend>Tu le veux à quel point ?</legend><div class="scale">${[1,2,3,4,5].map(i=>`<label class="s${i}"><input type="radio" name="prio" value="${i}" aria-label="${i} sur 5, ${PRIO[i]}"${w&&lv(w)===i?" checked":""}></label>`).join("")}</div><div id="pt" aria-live="polite">${w?PRIO[lv(w)]:""}</div></fieldset>
+  <label>Précisions <i>(taille, couleur, modèle)</i><textarea name="note" rows="2" maxlength="500">${esc(w?.note)}</textarea></label>
+  <label>Prix environ <i>(facultatif)</i><input name="price" maxlength="30" value="${esc(w?.price)}"></label>
+  <label>Lien du produit <i>(pour repérer les promos)</i><input name="link" inputmode="url" autocapitalize="off" maxlength="1500" value="${esc(w?.link)}"></label>
+  <button class="btn">Enregistrer</button><button type="button" class="btn alt" data-a="close">Annuler</button>${w?`<button type="button" class="txt" data-a="del" data-id="${esc(w.id)}">Retirer de ma liste</button>`:""}</form>`;
+  dlg.dataset.id=w?.id||"";pic=okPic(w?.photo);showPic();dlg.showModal();dlg.scrollTop=0}
+document.addEventListener("submit",async e=>{
+  e.preventDefault();const b=e.target.querySelector(".btn");b.disabled=true;
+  try{
+    if(e.target.id==="fw")await account(e.target);
+    else if(e.target.matches(".fp")){await store.save({id:e.target.dataset.id,promo:e.target.promo.value.trim()});document.activeElement?.blur();toast("C’est enregistré");render()}
+    else{const d=Object.fromEntries(new FormData(e.target));d.photo=pic;const pr=+d.prio||0;delete d.prio;const old=wishes.find(w=>w.id===dlg.dataset.id);if(old&&old.promo&&(old.link||"")!==d.link.trim())d.promo="";for(const k in d)d[k]=d[k].trim();if(!d.title)return;d.prio=pr;
+      if(d.link&&!link(d.link))return toast("Ce lien ne semble pas valide");
+      const id=dlg.dataset.id;await store.save(id?{id,...d}:{id:rid(),owner:me,at:Date.now(),...d});dlg.close();toast("C’est enregistré")}
+  }catch(x){console.error(x);toast("Ça n’a pas marché, réessaie")}finally{b.disabled=false}});
+document.addEventListener("input",e=>{if(e.target.id==="b1")bmin=e.target.value;else if(e.target.id==="b2")bmax=e.target.value;else return;person()});
+document.addEventListener("change",async e=>{
+  if(e.target.name==="prio"){$("#pt").textContent=PRIO[+e.target.value];return}
+  if(!e.target.classList.contains("pf")||!e.target.files[0])return;const f=e.target.files[0],b=$("#fe .btn");b.disabled=true;$("#pk").textContent="Un instant…";
+  try{pic=await shrink(f)}catch(x){console.error(x);toast("Cette photo ne passe pas, essaie-en une autre")}
+  e.target.value="";if($("#pk"))showPic();b.disabled=false});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.id;
+  try{switch(b.dataset.a){
+    case"tab":{const m=$("#em")?.value||"";tab=id;draw(m);break}
+    case"forgot":{const m=($("#em").value||"").trim();if(!m||!$("#em").checkValidity()){$("#fw .err").textContent="Écris d’abord ton e-mail au-dessus.";break}
+      b.disabled=true;try{await store.reset(m)}catch(x){b.disabled=false;$("#fw .err").textContent=errTxt(x.code);break}
+      b.outerHTML="<p>Si un compte existe pour cet e-mail, un lien vient de partir (regarde aussi dans les spams).<br><b>Sur la page qui s’ouvre, tape ton nouveau code deux fois de suite</b>, par exemple 27492749 pour 2749. Puis reviens te connecter ici avec tes 4 chiffres.</p>";break}
+    case"out":await store.signOut();clean();location.reload();break;
+    case"nope":mode=null;clean();oob=null;await (me?(ready?render():start()):route());break;
+    case"askself":{const w=wishes.find(w=>w.id===id);dlg.innerHTML=`<h2>Tu t’es acheté « ${esc(w.title)} » ?</h2><p>Il quittera ta liste. Si quelqu’un l’avait réservé, une alerte l’attendra dans l’app.</p><button class="btn" data-a="self" data-id="${esc(id)}">Oui, je l’ai</button><button class="btn alt" data-a="close">Annuler</button>`;dlg.showModal();break}
+    case"self":b.disabled=true;await store.save({id,gone:true,self:true});dlg.close();toast("Bien joué, il quitte ta liste");break;
+    case"seen":b.disabled=true;await store.take(id,null);break;
+    case"askcut":dlg.innerHTML=`<h2>Ne plus partager avec ${esc(nm(view))} ?</h2><p>Tu ne verras plus sa liste, et la tienne ne lui sera plus affichée.</p><button class="btn" data-a="cut" data-id="${esc(view)}">Arrêter le partage</button><button class="btn alt" data-a="close">Annuler</button>`;dlg.showModal();break;
+    case"cut":b.disabled=true;view=null;await store.unlink(me,id);dlg.close();toast("Partage arrêté");break;
+    case"open":view=id;bmin=bmax="";render();scrollTo(0,0);break;
+    case"back":view=null;render();scrollTo(0,0);break;
+    case"add":form();break;
+    case"edit":form(wishes.find(w=>w.id===id));break;
+    case"prio":{const n=+b.dataset.n,w=wishes.find(w=>w.id===id);await store.save({id,prio:n===lv(w)?0:n});break}
+    case"nobud":bmin=bmax="";render();break;
+    case"nopic":pic="";showPic();break;
+    case"zoom":dlg.innerHTML=`<img class="big" src="${okPic(wishes.find(w=>w.id===id).photo)}" alt="Photo du cadeau"><button class="btn alt" data-a="close">Fermer</button>`;dlg.showModal();break;
+    case"close":dlg.close();break;
+    case"del":await store.save({id,gone:true});dlg.close();toast("Retiré de ta liste");break;
+    case"take":case"buy":{b.disabled=true;const bu=b.dataset.a==="buy";toast(await store.take(id,me,bu)?(bu?"C’est noté : déjà acheté":"C’est réservé pour toi"):"Quelqu’un vient de le prendre");break}
+    case"free":await store.take(id,null);toast("C’est de nouveau libre");break;
+    case"share":{const url=location.origin+location.pathname+"#i"+me;
+      if(DEMO)return toast("Le lien sera là une fois en ligne");
+      if(navigator.share){try{await navigator.share({title:"Inratable",text:myName+" partage sa liste d’envies avec toi",url})}catch(x){}}
+      else{await navigator.clipboard.writeText(url);toast("Lien copié")}}
+  }}catch(x){console.error(x);b.disabled=false;toast("Ça n’a pas marché, réessaie")}});
+addEventListener("hashchange",()=>{if(HEX.test(location.hash.slice(1)))DEMO?route():location.reload()});
+boot();
+</script></body></html>
