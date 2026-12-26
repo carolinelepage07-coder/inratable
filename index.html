@@ -73,6 +73,12 @@ fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:700;p
 .scale:has(.s1 :checked){--c:#3F6F94}.scale:has(.s2 :checked){--c:#2F7355}.scale:has(.s3 :checked){--c:#8A6500}.scale:has(.s4 :checked){--c:#BD5318}.scale:has(.s5 :checked){--c:#A92B36}
 .scale label:has(:checked):before,.scale label:has(~label :checked):before{background:var(--c)}.scale label:has(:focus-visible){outline:3px solid var(--blued);outline-offset:0;border-radius:8px}
 #pt{min-height:22px;margin:7px 0 0;color:var(--ink);font-weight:700}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}.prof h2{margin:0 0 8px;font-size:19px}.prof p{margin:0 0 4px}.prof dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0}.prof .w{grid-column:1/-1}.prof dt{font-size:14px;color:var(--soft)}.prof dd{margin:0;font-weight:700;overflow-wrap:anywhere}.prof .txt{padding-bottom:0}
+.met{display:inline-flex;align-items:center;gap:7px;margin-right:12px}.met:before{content:"";width:17px;height:17px;border-radius:50%;border:4px solid #C9A227}.met[data-m=Argent]:before{border-color:#A9B2BC}.met[data-m="Or rose"]:before{border-color:#D39A8C}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips.bar{margin:12px 0}.chip{position:relative;display:inline-flex;align-items:center;min-height:42px;margin:0;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.chip:has(:checked),.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.chip:has(:focus-visible){outline:3px solid var(--blued);outline-offset:2px}
+.ct{font:400 14.5px/1.3 Nunito,system-ui,sans-serif;color:var(--soft);margin-top:2px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shots .pick{min-height:64px;text-align:center;font-size:15.5px;margin:0}#pk:empty{display:none}#pk{display:flex;justify-content:center;margin-bottom:10px}#pk img{max-width:100%;max-height:190px;border-radius:8px}
 .promo{display:inline-block;background:#2F5F47;color:#fff;font:700 14.5px/1.25 Nunito,system-ui,sans-serif;padding:5px 10px;border-radius:8px;margin:6px 0}
 .wish .txt{font-family:Nunito,system-ui,sans-serif;font-size:15px}
@@ -101,6 +107,20 @@ const STAR=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 24.5 15 3
 const tidy=p=>(p||"").replace(/(\d)\s*([.,])\s*(?=\d)/g,"$1$2").trim();
 const euro=p=>/^\d+([.,]\d+)?$/.test(tidy(p))?tidy(p)+" €":tidy(p);
 const okPic=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p||"")?p:"";
+const CATS={vet:"Vêtements",acc:"Bijoux et accessoires",beaute:"Beauté",deco:"Déco et maison",exp:"Expérience",tech:"Tech",culture:"Livres et culture",sport:"Sport et loisirs",miam:"Gourmandises",autre:"Autre"};
+const catOf=w=>CATS[w.cat]?w.cat:"";
+const METAUX=["Or","Argent","Or rose"];
+const profil=(id,own)=>{const p=profiles[id]||{},m=(p.metaux||[]).filter(x=>METAUX.includes(x)),r=[["Taille",p.taille],["Pointure",p.pointure],["Colorimétrie",p.couleurs],["Bijoux",m.map(x=>`<span class="met" data-m="${x}">${x}</span>`).join(" ")],["Marques que j’aime",p.marques]].filter(x=>x[1]);
+  if(!r.length&&!own)return"";
+  return`<section class="prof"><h2>${own?"Mon profil":"Bon à savoir"}</h2>${r.length?`<dl>${r.map(([k,v])=>`<div${k==="Bijoux"||k.startsWith("Marques")||k==="Colorimétrie"?' class="w"':""}><dt>${k}</dt><dd>${k==="Bijoux"?v:esc(v)}</dd></div>`).join("")}</dl>`:"<p>Tes tailles, tes bijoux, tes marques préférées : de quoi aider tes proches à tomber juste.</p>"}${own?`<button class="txt" data-a="prof">${r.length?"Modifier mon profil":"Remplir mon profil"}</button>`:""}</section>`};
+function profForm(){const p=profiles[me]||{},f=(n,l,h,a="")=>`<label>${l} <i>${h}</i><input name="${n}" value="${esc(p[n])}" ${a}></label>`;
+  dlg.innerHTML=`<h2>Mon profil</h2><form id="fp"><div class="two">${f("taille","Taille","(36/38)",'maxlength="30"')}${f("pointure","Pointure","(40)",'maxlength="10" inputmode="decimal"')}</div>
+  <fieldset><legend>Côté bijoux, je suis plutôt</legend><div class="chips">${METAUX.map(m=>`<label class="chip"><input type="checkbox" name="metaux" value="${m}"${(p.metaux||[]).includes(m)?" checked":""}>${m}</label>`).join("")}</div></fieldset>
+  ${f("couleurs","Ma colorimétrie","(hiver froid, tons chauds…)",'maxlength="80"')}
+  <label>Les marques que j’aime bien<textarea name="marques" rows="2" maxlength="300">${esc(p.marques)}</textarea></label>
+  <p style="font-size:14.5px;margin-top:-4px">Visible par les personnes avec qui tu partages ta liste.</p><button class="btn">Enregistrer</button><button type="button" class="btn alt" data-a="close">Annuler</button></form>`;dlg.showModal();dlg.scrollTop=0}
+const catBar=list=>{const u=Object.keys(CATS).filter(c=>list.some(w=>catOf(w)===c));if(!u.includes(bcat))bcat="";if(!u.length||(u.length<2&&list.every(catOf)))return"";
+  return`<div class="chips bar" role="group" aria-label="Catégories"><button class="chip" data-a="cat" data-id="" aria-pressed="${!bcat}">Tout</button>${u.map(c=>`<button class="chip" data-a="cat" data-id="${c}" aria-pressed="${bcat===c}">${CATS[c]}</button>`).join("")}</div>`};
 const PRIO=["","Petit plaisir","Ça me plairait","J’aimerais bien","J’en rêve","À tout prix !"];
 const lv=w=>Math.min(5,Math.max(0,Math.round(+w.prio)||0));
 const byPrio=(x,y)=>lv(y)-lv(x)||x.at-y.at;
@@ -121,16 +141,16 @@ async function shrink(file){
 function showPic(){$("#pk").innerHTML=pic?`<img src="${pic}" alt="Photo choisie">`:"";$("#px").hidden=!pic}
 const hero=()=>`<div class="hero">${LOGO}<h1>Bienvenue sur Inratable</h1><div class="say">Pour n’avoir que des<br><span class="who"${$(".hero")?' style="animation:none"':""}>Whooo !</span><br>et jamais des <s>Ahhhh…</s></div></div>`;
 // Chaque liste a une clé secrète de 24 caractères. #i<clé> = invitation, #p<clé> = suivi des promos ou liste à rattacher à un compte, #<clé> = ancien lien de groupe
-let me=null,myName="",mode=null,tab="up",cand=null,oob=null,resetMail="",inv=null,fam=null,grp=[],view=null,members=[],wishes=[],store,ready=false;
+let me=null,myName="",mode=null,tab="up",cand=null,oob=null,resetMail="",inv=null,fam=null,grp=[],view=null,members=[],wishes=[],profiles={},bcat="",store,ready=false;
 const HEX=/^([ip]?)([a-f0-9]{24})$/;
 
 function memStore(){
   const K=c=>c.repeat(24),L={[K("b")]:{name:"Maman",f:{},w:[]},[K("c")]:{name:"Papa",f:{},w:[]}},F={[K("d")]:{m:[{id:K("b"),name:"Maman"}],w:[]}};
   L[K("b")].w=[{id:"1",owner:K("b"),title:"Un plaid tout doux",note:"Plutôt crème, grande taille",price:"40 €",link:"",at:1},{id:"2",owner:K("b"),title:"Un livre de recettes",note:"",price:"25 €",link:"",at:2,by:K("c")}];
-  const all=()=>Object.values(L).flatMap(l=>l.w),sync=()=>{if(!me||!L[me])return;const ids=Object.keys(L[me].f);members=[me,...ids].map(id=>({id,name:L[id].name}));wishes=members.flatMap(m=>L[m.id].w);ready=true;render()};
+  const all=()=>Object.values(L).flatMap(l=>l.w),sync=()=>{if(!me||!L[me])return;const ids=Object.keys(L[me].f);members=[me,...ids].map(id=>({id,name:L[id].name}));wishes=members.flatMap(m=>L[m.id].w);profiles=Object.fromEntries(members.map(m=>[m.id,L[m.id].profile||{}]));ready=true;render()};
   const U={};let S=null;const E=c=>Object.assign(Error(c),{code:"auth/"+c});
   return{L,F,U,real:()=>!!S,signUp:async(m,c)=>{if(U[m])throw E("email-already-in-use");S=U[m]={uid:m,code:c}},signIn:async(m,c)=>{if(U[m]?.code!==c)throw E("invalid-credential");S=U[m]},signOut:async()=>{S=null},reset:async()=>{},checkReset:async()=>"essai@exemple.fr",doReset:async(o,c)=>{U["essai@exemple.fr"]={...U["essai@exemple.fr"],uid:"essai@exemple.fr",code:c}},
-    myList:async()=>S.list||null,setMyList:async id=>{S.list=id},claim:async id=>{L[id].uid=S.uid},getList:async id=>L[id]||null,createList:async(id,name,mine)=>{L[id]??={name,f:{},w:[],...(mine?{uid:S.uid}:{})}},
+    myList:async()=>S.list||null,setMyList:async id=>{S.list=id},claim:async id=>{L[id].uid=S.uid},setProfile:async p=>{L[me].profile=p;sync()},getList:async id=>L[id]||null,createList:async(id,name,mine)=>{L[id]??={name,f:{},w:[],...(mine?{uid:S.uid}:{})}},
     link:async(a,b)=>{L[a.id].f[b.id]=1;L[b.id].f[a.id]=1;sync()},unlink:async(a,b)=>{delete L[a].f[b];delete L[b].f[a];sync()},watch:sync,
     save:async w=>{const o=all().find(x=>x.id===w.id);o?Object.assign(o,w):L[w.owner].w.push(w);sync()},
     take:async(id,who,bought)=>{const w=all().find(x=>x.id===id);if(who&&w.by!==who&&(w.by||w.gone))return false;w.by=who;w.bought=!!bought;sync();return true},
@@ -147,17 +167,17 @@ async function fireStore(){
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
   return{real:()=>!!au.currentUser&&!au.currentUser.isAnonymous,signUp:(m,c)=>au.createUserWithEmailAndPassword(m,pw(c)),signIn:(m,c)=>au.signInWithEmailAndPassword(m,pw(c)),signOut:()=>au.signOut(),
     reset:m=>au.sendPasswordResetEmail(m),checkReset:o=>au.verifyPasswordResetCode(o),doReset:(o,c)=>au.confirmPasswordReset(o,pw(c)),
-    myList:async()=>{const d=await db.collection("users").doc(uid()).get();return d.exists?d.data().list:null},setMyList:id=>db.collection("users").doc(uid()).set({list:id}),claim:id=>D(id).update({uid:uid()}),
+    myList:async()=>{const d=await db.collection("users").doc(uid()).get();return d.exists?d.data().list:null},setMyList:id=>db.collection("users").doc(uid()).set({list:id}),claim:id=>D(id).update({uid:uid()}),setProfile:p=>D(me).update({profile:p}),
     getList:async id=>{const d=await D(id).get();return d.exists?d.data():null},
     createList:async(id,name,mine)=>{if(!(await D(id).get()).exists)await D(id).set(mine?{name,uid:uid()}:{name})},
     link:(a,b)=>{const t=db.batch(),at=Date.now();t.set(D(a.id).collection("friends").doc(b.id),{name:b.name,at});t.set(D(b.id).collection("friends").doc(a.id),{name:a.name,at});return t.commit()},
     unlink:(a,b)=>{const t=db.batch();t.delete(D(a).collection("friends").doc(b));t.delete(D(b).collection("friends").doc(a));return t.commit()},
     watch(){const subs={},data={};let a=0,b=0;const go=()=>{wishes=Object.entries(data).flatMap(([owner,l])=>l.map(w=>({...w,owner})));ready=a&&b;render()};
-      const sub=(id,ko)=>subs[id]=D(id).collection("wishes").onSnapshot(s=>{data[id]=rows(s);if(id===me)b=1;go()},ko);
+      const sub=(id,ko)=>{const u=D(id).collection("wishes").onSnapshot(s=>{data[id]=rows(s);if(id===me)b=1;go()},ko),v=D(id).onSnapshot(d=>{profiles[id]=d.data()?.profile||{};go()},console.error);subs[id]=()=>{u();v()}};
       sub(me,fail);
       D(me).collection("friends").onSnapshot(s=>{const f=rows(s);members=[{id:me,name:myName},...f];a=1;
         for(const m of f)if(!subs[m.id])sub(m.id,console.error);
-        for(const id in subs)if(!members.some(m=>m.id===id)){subs[id]();delete subs[id];delete data[id];if(view===id)view=null}go()},fail)},
+        for(const id in subs)if(!members.some(m=>m.id===id)){subs[id]();delete subs[id];delete data[id];delete profiles[id];if(view===id)view=null}go()},fail)},
     save:({id,...w})=>W(w.owner||own(id),id).set(w,{merge:true}),
     take:(id,who,bought)=>{const r=W(own(id),id);return db.runTransaction(async t=>{const d=(await t.get(r)).data();if(who&&d.by!==who&&(d.by||d.gone))return false;t.update(r,{by:who,bought:!!bought});return true})},
     group:async f=>(await G(f).get()).exists?rows(await G(f).collection("members").get()):null,
@@ -268,12 +288,13 @@ function home(){
   <button class="txt" style="margin-top:26px" data-a="out">Me déconnecter</button>`}
 const cost=w=>range(w.promo)||range(w.price);
 const card=(w,own)=>{const l=link(w.link),ph=okPic(w.photo);return`<article class="wish">${ph?`<button class="pic" data-a="zoom" data-id="${esc(w.id)}" aria-label="Agrandir la photo"><img src="${ph}" alt=""></button>`:own?`<button class="pic none" data-a="edit" data-id="${esc(w.id)}">Ajouter une photo</button>`:""}
-  <div class="t">${esc(w.title)}</div>${gauge(w,own)}${w.note?`<div class="d">${esc(w.note)}</div>`:""}${w.price?`<div><span class="price">${esc(euro(w.price))}</span></div>`:""}${w.promo?`<div><span class="promo">En promo : ${esc(euro(w.promo))}</span></div>`:""}${l?`<div><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Voir le produit</a></div>`:""}
+  <div class="t">${esc(w.title)}</div>${catOf(w)?`<div class="ct">${CATS[w.cat]}</div>`:""}${gauge(w,own)}${w.note?`<div class="d">${esc(w.note)}</div>`:""}${w.price?`<div><span class="price">${esc(euro(w.price))}</span></div>`:""}${w.promo?`<div><span class="promo">En promo : ${esc(euro(w.promo))}</span></div>`:""}${l?`<div><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Voir le produit</a></div>`:""}
   ${own?`<button class="txt" data-a="edit" data-id="${esc(w.id)}">Modifier</button><br><button class="txt" style="padding-top:0;text-align:left" data-a="askself" data-id="${esc(w.id)}">Je me le suis acheté</button>`
   :w.by===me?`<div class="state mine">${w.bought?"Tu l’as acheté":"Tu l’as réservé"}${w.gone?(w.self?", mais "+esc(nm(w.owner))+" se l’est acheté depuis":" (retiré de la liste depuis)"):""}</div>${w.bought||w.gone?"":`<button class="btn take" data-a="buy" data-id="${esc(w.id)}">Je l’ai acheté</button>`}<button class="txt" data-a="free" data-id="${esc(w.id)}">Finalement non</button>`
   :w.by?`<div class="state">${w.bought?"Déjà acheté par quelqu’un":"Réservé par quelqu’un"}</div>`:`<button class="btn take" data-a="take" data-id="${esc(w.id)}">Je le réserve</button><button class="btn alt" data-a="buy" data-id="${esc(w.id)}">Je l’ai déjà acheté</button>`}</article>`};
 function items(list,own){
   if(!list.length)return`<p>${own?"Ta liste est vide. Ajoute ta première envie !":"Aucune envie pour l’instant."}</p>`;
+  if(bcat)list=list.filter(w=>catOf(w)===bcat);
   const lo=num(bmin),hi=num(bmax);
   if(own||(lo===null&&hi===null))return`<div class="items">${list.map(w=>card(w,own)).join("")}</div>`;
   const a=lo??0,z=hi??Infinity,mn=Math.min(a,z),mx=Math.max(a,z);
@@ -286,11 +307,13 @@ function person(){
   app.innerHTML=`<button class="txt" data-a="back">Retour</button>
   ${own?`<button class="btn" data-a="add" style="margin:4px 0 16px">Ajouter une envie</button>`:""}
   ${own?"":`<div class="budget"><b>Mon budget</b><div>de <input id="b1" inputmode="decimal" maxlength="6" aria-label="Prix minimum" value="${esc(bmin)}"> à <input id="b2" inputmode="decimal" maxlength="6" aria-label="Prix maximum" value="${esc(bmax)}"> €</div><button class="txt" id="nb" data-a="nobud"${bmin||bmax?"":" hidden"}>Tout afficher</button></div>`}
+  ${profil(view,own)}${catBar(list)}
   <section class="sheet"><div class="cap"><h1>${own?"Ma liste d’envies":"Les envies de "+who}</h1>${STAR}</div>
   <p>${own?"Voilà ce qui me ferait plaisir. (Tu ne verras jamais si quelqu’un a déjà choisi un cadeau.)":who+" ne voit pas ce que vous réservez."}</p>
   <div id="its">${items(list,own)}</div></section>${own?"":`<button class="txt" style="margin-top:18px" data-a="askcut">Ne plus partager avec ${who}</button>`}`}
 function form(w){
   dlg.innerHTML=`<h2>${w?"Modifier":"Une nouvelle envie"}</h2><form id="fe"><div id="pk"></div><div class="shots"><label class="pick">Prendre une photo<input type="file" class="pf" accept="image/*" capture="environment"></label><label class="pick">Choisir une photo<input type="file" class="pf" accept="image/*"></label></div><button type="button" class="txt" id="px" data-a="nopic">Enlever la photo</button><div style="height:10px"></div><label>Quoi ?<input name="title" maxlength="120" required value="${esc(w?.title)}"></label>
+  <fieldset><legend>Catégorie</legend><div class="chips">${Object.entries(CATS).map(([k,n])=>`<label class="chip"><input type="radio" name="cat" value="${k}"${w&&catOf(w)===k?" checked":""}>${n}</label>`).join("")}</div></fieldset>
   <fieldset><legend>Tu le veux à quel point ?</legend><div class="scale">${[1,2,3,4,5].map(i=>`<label class="s${i}"><input type="radio" name="prio" value="${i}" aria-label="${i} sur 5, ${PRIO[i]}"${w&&lv(w)===i?" checked":""}></label>`).join("")}</div><div id="pt" aria-live="polite">${w?PRIO[lv(w)]:""}</div></fieldset>
   <label>Précisions <i>(taille, couleur, modèle)</i><textarea name="note" rows="2" maxlength="500">${esc(w?.note)}</textarea></label>
   <label>Prix environ <i>(facultatif)</i><input name="price" maxlength="30" value="${esc(w?.price)}"></label>
@@ -301,6 +324,7 @@ document.addEventListener("submit",async e=>{
   e.preventDefault();const b=e.target.querySelector(".btn");b.disabled=true;
   try{
     if(e.target.id==="fw")await account(e.target);
+    else if(e.target.id==="fp"){const f=new FormData(e.target),p={metaux:f.getAll("metaux")};for(const k of["taille","pointure","couleurs","marques"])p[k]=(f.get(k)||"").trim();await store.setProfile(p);dlg.close();toast("Ton profil est à jour")}
     else if(e.target.matches(".fp")){await store.save({id:e.target.dataset.id,promo:e.target.promo.value.trim()});document.activeElement?.blur();toast("C’est enregistré");render()}
     else{const d=Object.fromEntries(new FormData(e.target));d.photo=pic;const pr=+d.prio||0;delete d.prio;const old=wishes.find(w=>w.id===dlg.dataset.id);if(old&&old.promo&&(old.link||"")!==d.link.trim())d.promo="";for(const k in d)d[k]=d[k].trim();if(!d.title)return;d.prio=pr;
       if(d.link&&!link(d.link))return toast("Ce lien ne semble pas valide");
@@ -326,12 +350,14 @@ document.addEventListener("click",async e=>{
     case"seen":b.disabled=true;await store.take(id,null);break;
     case"askcut":dlg.innerHTML=`<h2>Ne plus partager avec ${esc(nm(view))} ?</h2><p>Tu ne verras plus sa liste, et la tienne ne lui sera plus affichée.</p><button class="btn" data-a="cut" data-id="${esc(view)}">Arrêter le partage</button><button class="btn alt" data-a="close">Annuler</button>`;dlg.showModal();break;
     case"cut":b.disabled=true;view=null;await store.unlink(me,id);dlg.close();toast("Partage arrêté");break;
-    case"open":view=id;bmin=bmax="";render();scrollTo(0,0);break;
+    case"open":bcat="";view=id;bmin=bmax="";render();scrollTo(0,0);break;
     case"back":view=null;render();scrollTo(0,0);break;
     case"add":form();break;
     case"edit":form(wishes.find(w=>w.id===id));break;
     case"prio":{const n=+b.dataset.n,w=wishes.find(w=>w.id===id);await store.save({id,prio:n===lv(w)?0:n});break}
-    case"nobud":bmin=bmax="";render();break;
+    case"cat":document.activeElement?.blur();bcat=id;render();break;
+    case"prof":profForm();break;
+    case"nobud":document.activeElement?.blur();bmin=bmax="";render();break;
     case"nopic":pic="";showPic();break;
     case"zoom":dlg.innerHTML=`<img class="big" src="${okPic(wishes.find(w=>w.id===id).photo)}" alt="Photo du cadeau"><button class="btn alt" data-a="close">Fermer</button>`;dlg.showModal();break;
     case"close":dlg.close();break;
