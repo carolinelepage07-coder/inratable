@@ -78,6 +78,10 @@ fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:700;p
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips.bar{margin:12px 0}.chip{position:relative;display:inline-flex;align-items:center;min-height:42px;margin:0;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
 .chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.chip:has(:checked),.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.chip:has(:focus-visible){outline:3px solid var(--blued);outline-offset:2px}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px}.pal label{position:relative;margin:0;text-align:center;font-weight:400;font-size:13.5px;line-height:1.2;cursor:pointer}.pal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.sw{display:block;width:42px;height:42px;margin:0 auto 5px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 1px rgba(59,18,32,.22)}.pal label:has(:checked){font-weight:700}.pal label:has(:checked) .sw{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red),inset 0 0 0 1px rgba(59,18,32,.22)}.pal label:has(:focus-visible){outline:3px solid var(--blued);outline-offset:3px;border-radius:8px}
+.co{display:inline-flex;align-items:center;gap:7px;margin:3px 14px 3px 0}.co:before{content:"";width:22px;height:22px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 1px rgba(59,18,32,.25)}
+.bra{margin-bottom:18px}.bra label{margin:0 0 6px}.bra input{margin:0}.bra .sel:not(:empty){margin-bottom:8px}.bra .sug{margin-top:8px}.chip.on{background:var(--red);border-color:var(--red);color:#fff}.chip.on span{margin-left:8px;font-size:18px;line-height:1}.chip.add{background:none;border-style:dashed;border-color:#CDBBA2;color:var(--red)}
 .ct{font:400 14.5px/1.3 Nunito,system-ui,sans-serif;color:var(--soft);margin-top:2px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shots .pick{min-height:64px;text-align:center;font-size:15.5px;margin:0}#pk:empty{display:none}#pk{display:flex;justify-content:center;margin-bottom:10px}#pk img{max-width:100%;max-height:190px;border-radius:8px}
 .promo{display:inline-block;background:#2F5F47;color:#fff;font:700 14.5px/1.25 Nunito,system-ui,sans-serif;padding:5px 10px;border-radius:8px;margin:6px 0}
@@ -110,15 +114,36 @@ const okPic=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p||"")?p:"";
 const CATS={vet:"Vêtements",acc:"Bijoux et accessoires",beaute:"Beauté",deco:"Déco et maison",exp:"Expérience",tech:"Tech",culture:"Livres et culture",sport:"Sport et loisirs",miam:"Gourmandises",autre:"Autre"};
 const catOf=w=>CATS[w.cat]?w.cat:"";
 const METAUX=["Or","Argent","Or rose"];
-const profil=(id,own)=>{const p=profiles[id]||{},m=(p.metaux||[]).filter(x=>METAUX.includes(x)),r=[["Taille",p.taille],["Pointure",p.pointure],["Colorimétrie",p.couleurs],["Bijoux",m.map(x=>`<span class="met" data-m="${x}">${x}</span>`).join(" ")],["Marques que j’aime",p.marques]].filter(x=>x[1]);
+const COUL={noir:["Noir","#1C1B1B"],blanc:["Blanc","#FFFFFF"],creme:["Crème","#F3E9D2"],beige:["Beige","#D8C3A5"],camel:["Camel","#B8834A"],marron:["Marron","#5E3B26"],gris:["Gris","#A7A9AC"],anthracite:["Anthracite","#45484D"],marine:["Bleu marine","#1D2B53"],roi:["Bleu roi","#1F4FD1"],ciel:["Bleu ciel","#A9CDEB"],turquoise:["Turquoise","#2BB5B8"],sapin:["Vert sapin","#1F4D3A"],emeraude:["Émeraude","#0B8A5B"],sauge:["Vert sauge","#A3B596"],kaki:["Kaki","#6B6B3A"],jaune:["Jaune","#F6D84A"],moutarde:["Moutarde","#CF9A1E"],orange:["Orange","#EE7F2D"],terracotta:["Terracotta","#BF5F3F"],corail:["Corail","#F4796B"],rouge:["Rouge","#CC1F2F"],bordeaux:["Bordeaux","#6D1730"],fuchsia:["Fuchsia","#D61C7B"],rose:["Rose","#F29BB7"],poudre:["Rose poudré","#EBCFCB"],violet:["Violet","#66338F"],lilas:["Lilas","#C5AEDD"]};
+const MARQ={haut:"Céline|Jacquemus|Isabel Marant|Maison Margiela|Chanel|Dior|Hermès|Louis Vuitton|Saint Laurent|Gucci|Prada|Miu Miu|Loewe|Bottega Veneta|Balenciaga|Givenchy|Chloé|Acne Studios|Ami Paris|Lemaire|Toteme|The Row|Khaite|Burberry|Fendi|Valentino|Versace|Moncler|Canada Goose|Max Mara|Stella McCartney|Zimmermann|Alaïa|Courrèges|Rabanne|Rimowa|Jimmy Choo|Christian Louboutin|Golden Goose|Cartier|Tiffany & Co.|Van Cleef & Arpels|Messika|Dinh Van|Chaumet|Boucheron|Diptyque|Byredo|Le Labo|Aesop|La Mer|Tom Ford|Armani|Guerlain|Dyson|Bang & Olufsen|Vitra",
+milieu:"COS|Alo|Sézane|Monoprix|Arket|Lululemon|& Other Stories|Massimo Dutti|Mango|Zara|H&M|Uniqlo|Rouje|Sandro|Maje|Claudie Pierlot|ba&sh|Sœur|A.P.C.|Polène|Longchamp|Coach|Michael Kors|Ralph Lauren|Lacoste|Tommy Hilfiger|Calvin Klein|Levi’s|Carhartt WIP|Ganni|Reformation|Weekday|Skims|Intimissimi|Calzedonia|Etam|Princesse tam.tam|Oysho|Petit Bateau|Veja|Nike|Adidas|New Balance|Salomon|Asics|Birkenstock|Dr. Martens|UGG|Jonak|Bobbies|Patagonia|The North Face|Decathlon|Roxy|Rip Curl|Pandora|Swarovski|PDPAOLA|Agatha|Rhode|Sephora|Rituals|Fenty Beauty|Rare Beauty|Charlotte Tilbury|Glossier|Nuxe|Caudalie|Clarins|Typology|L’Occitane|Kiehl’s|Zara Home|H&M Home|IKEA|Maisons du Monde|La Redoute|AM.PM|Habitat|HAY|Ferm Living|Leroy Merlin|Le Creuset|SMEG|Nespresso|Stanley|Apple|Marshall|JBL|Sonos|Nature & Découvertes"};
+for(const k in MARQ)MARQ[k]=MARQ[k].split("|");
+const GAM={haut:"Haut de gamme",milieu:"Milieu de gamme"};
+const plat=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/[^a-z0-9]/g,"");
+// Les marques notées en texte libre avant les gammes sont rangées automatiquement
+const marques=p=>{const o={haut:[...(p.haut||[])],milieu:[...(p.milieu||[])]};for(const m of(p.marques||"").split(/[,;\n]/).map(x=>x.trim()).filter(Boolean))if(![...o.haut,...o.milieu].some(x=>plat(x)===plat(m)))o[MARQ.haut.some(x=>plat(x)===plat(m))?"haut":"milieu"].push(m);return o};
+const past=k=>`<span class="co" style="--k:${COUL[k][1]}">${COUL[k][0]}</span>`;
+const profil=(id,own)=>{const p=profiles[id]||{},m=(p.metaux||[]).filter(x=>METAUX.includes(x)),b=marques(p),c=(p.coul||[]).filter(k=>COUL[k]);
+  const r=[["Taille",esc(p.taille)],["Pointure",esc(p.pointure)],["Couleurs que j’aime",c.map(past).join("")],["Colorimétrie",esc(p.couleurs)],["Bijoux",m.map(x=>`<span class="met" data-m="${x}">${x}</span>`).join(" ")],["Marques haut de gamme",esc(b.haut.join(", "))],["Marques milieu de gamme",esc(b.milieu.join(", "))]].filter(x=>x[1]);
   if(!r.length&&!own)return"";
-  return`<section class="prof"><h2>${own?"Mon profil":"Bon à savoir"}</h2>${r.length?`<dl>${r.map(([k,v])=>`<div${k==="Bijoux"||k.startsWith("Marques")||k==="Colorimétrie"?' class="w"':""}><dt>${k}</dt><dd>${k==="Bijoux"?v:esc(v)}</dd></div>`).join("")}</dl>`:"<p>Tes tailles, tes bijoux, tes marques préférées : de quoi aider tes proches à tomber juste.</p>"}${own?`<button class="txt" data-a="prof">${r.length?"Modifier mon profil":"Remplir mon profil"}</button>`:""}</section>`};
-function profForm(){const p=profiles[me]||{},f=(n,l,h,a="")=>`<label>${l} <i>${h}</i><input name="${n}" value="${esc(p[n])}" ${a}></label>`;
+  return`<section class="prof"><h2>${own?"Mon profil":"Bon à savoir"}</h2>${r.length?`<dl>${r.map(([k,v])=>`<div${/^(Taille|Pointure)$/.test(k)?"":' class="w"'}><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`:"<p>Tes tailles, tes couleurs, tes marques préférées : de quoi aider tes proches à tomber juste.</p>"}${own?`<button class="txt" data-a="prof">${r.length?"Modifier mon profil":"Remplir mon profil"}</button>`:""}</section>`};
+let bra={haut:[],milieu:[]};
+function drawBra(g){const el=$("#b-"+g);if(!el)return;const q=$("#q-"+g).value,has=x=>[...bra.haut,...bra.milieu].some(y=>plat(y)===plat(x)),k=plat(q);
+  el.querySelector(".sel").innerHTML=bra[g].map((m,i)=>`<button type="button" class="chip on" data-a="bdel" data-id="${g}" data-n="${i}" aria-label="Enlever ${esc(m)}">${esc(m)}<span aria-hidden="true">×</span></button>`).join("");
+  const o=g==="haut"?"milieu":"haut",all=[...MARQ[g],...MARQ[o]].filter(x=>!has(x));
+  const hit=k?[...all.filter(x=>plat(x).startsWith(k)),...all.filter(x=>!plat(x).startsWith(k)&&plat(x).includes(k))].slice(0,6):MARQ[g].filter(x=>!has(x)).slice(0,5);
+  const neuf=q.trim()&&!has(q)&&!hit.some(x=>plat(x)===k);
+  el.querySelector(".sug").innerHTML=hit.map(x=>`<button type="button" class="chip add" data-a="badd" data-id="${g}" data-v="${esc(x)}">+ ${esc(x)}</button>`).join("")+(neuf?`<button type="button" class="chip add" data-a="badd" data-id="${g}" data-v="${esc(q.trim())}">Ajouter « ${esc(q.trim())} »</button>`:"")}
+function addBra(g,v,exact){v=v.trim().slice(0,40);if(!v)return;const T=[...MARQ.haut,...MARQ.milieu],d=plat(v).length>2?T.filter(x=>plat(x).startsWith(plat(v))):[],c=T.find(x=>plat(x)===plat(v))||(d.length===1&&!exact?d[0]:v);
+  if(![...bra.haut,...bra.milieu].some(x=>plat(x)===plat(c))){if(bra[g].length>=30)return toast("30 marques, c’est le maximum");bra[g].push(c)}
+  $("#q-"+g).value="";drawBra("haut");drawBra("milieu")}
+function profForm(){const p=profiles[me]||{},f=(n,l,h,a="")=>`<label>${l} <i>${h}</i><input name="${n}" value="${esc(p[n])}" ${a}></label>`;bra=marques(p);
   dlg.innerHTML=`<h2>Mon profil</h2><form id="fp"><div class="two">${f("taille","Taille","(36/38)",'maxlength="30"')}${f("pointure","Pointure","(40)",'maxlength="10" inputmode="decimal"')}</div>
+  <fieldset><legend>Les couleurs que j’aime</legend><div class="pal">${Object.entries(COUL).map(([k,[n,h]])=>`<label style="--k:${h}"><input type="checkbox" name="coul" value="${k}"${(p.coul||[]).includes(k)?" checked":""}><span class="sw"></span>${n}</label>`).join("")}</div></fieldset>
+  ${f("couleurs","Ma colorimétrie","(facultatif, ex. hiver froid)",'maxlength="80"')}
   <fieldset><legend>Côté bijoux, je suis plutôt</legend><div class="chips">${METAUX.map(m=>`<label class="chip"><input type="checkbox" name="metaux" value="${m}"${(p.metaux||[]).includes(m)?" checked":""}>${m}</label>`).join("")}</div></fieldset>
-  ${f("couleurs","Ma colorimétrie","(hiver froid, tons chauds…)",'maxlength="80"')}
-  <label>Les marques que j’aime bien<textarea name="marques" rows="2" maxlength="300">${esc(p.marques)}</textarea></label>
-  <p style="font-size:14.5px;margin-top:-4px">Visible par les personnes avec qui tu partages ta liste.</p><button class="btn">Enregistrer</button><button type="button" class="btn alt" data-a="close">Annuler</button></form>`;dlg.showModal();dlg.scrollTop=0}
+  ${Object.entries(GAM).map(([g,n])=>`<div class="bra" id="b-${g}"><label for="q-${g}">Marques ${n.toLowerCase()}</label><div class="chips sel"></div><input id="q-${g}" data-g="${g}" maxlength="40" autocomplete="off" autocorrect="off" enterkeyhint="done" placeholder="Écris une marque"><div class="chips sug" aria-live="polite"></div></div>`).join("")}
+  <p style="font-size:14.5px">Visible par les personnes avec qui tu partages ta liste.</p><button class="btn">Enregistrer</button><button type="button" class="btn alt" data-a="close">Annuler</button></form>`;drawBra("haut");drawBra("milieu");dlg.showModal();dlg.scrollTop=0}
 const catBar=list=>{const u=Object.keys(CATS).filter(c=>list.some(w=>catOf(w)===c));if(!u.includes(bcat))bcat="";if(!u.length||(u.length<2&&list.every(catOf)))return"";
   return`<div class="chips bar" role="group" aria-label="Catégories"><button class="chip" data-a="cat" data-id="" aria-pressed="${!bcat}">Tout</button>${u.map(c=>`<button class="chip" data-a="cat" data-id="${c}" aria-pressed="${bcat===c}">${CATS[c]}</button>`).join("")}</div>`};
 const PRIO=["","Petit plaisir","Ça me plairait","J’aimerais bien","J’en rêve","À tout prix !"];
@@ -324,13 +349,14 @@ document.addEventListener("submit",async e=>{
   e.preventDefault();const b=e.target.querySelector(".btn");b.disabled=true;
   try{
     if(e.target.id==="fw")await account(e.target);
-    else if(e.target.id==="fp"){const f=new FormData(e.target),p={metaux:f.getAll("metaux")};for(const k of["taille","pointure","couleurs","marques"])p[k]=(f.get(k)||"").trim();await store.setProfile(p);dlg.close();toast("Ton profil est à jour")}
+    else if(e.target.id==="fp"){const f=new FormData(e.target),p={metaux:f.getAll("metaux"),coul:f.getAll("coul"),marques:""};for(const k of["taille","pointure","couleurs"])p[k]=(f.get(k)||"").trim();for(const g in GAM)addBra(g,$("#q-"+g).value);p.haut=bra.haut;p.milieu=bra.milieu;await store.setProfile(p);dlg.close();toast("Ton profil est à jour")}
     else if(e.target.matches(".fp")){await store.save({id:e.target.dataset.id,promo:e.target.promo.value.trim()});document.activeElement?.blur();toast("C’est enregistré");render()}
     else{const d=Object.fromEntries(new FormData(e.target));d.photo=pic;const pr=+d.prio||0;delete d.prio;const old=wishes.find(w=>w.id===dlg.dataset.id);if(old&&old.promo&&(old.link||"")!==d.link.trim())d.promo="";for(const k in d)d[k]=d[k].trim();if(!d.title)return;d.prio=pr;
       if(d.link&&!link(d.link))return toast("Ce lien ne semble pas valide");
       const id=dlg.dataset.id;await store.save(id?{id,...d}:{id:rid(),owner:me,at:Date.now(),...d});dlg.close();toast("C’est enregistré")}
   }catch(x){console.error(x);toast("Ça n’a pas marché, réessaie")}finally{b.disabled=false}});
-document.addEventListener("input",e=>{if(e.target.id==="b1")bmin=e.target.value;else if(e.target.id==="b2")bmax=e.target.value;else return;person()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset?.g){e.preventDefault();addBra(e.target.dataset.g,e.target.value)}});
+document.addEventListener("input",e=>{if(e.target.dataset?.g)return drawBra(e.target.dataset.g);if(e.target.id==="b1")bmin=e.target.value;else if(e.target.id==="b2")bmax=e.target.value;else return;person()});
 document.addEventListener("change",async e=>{
   if(e.target.name==="prio"){$("#pt").textContent=PRIO[+e.target.value];return}
   if(!e.target.classList.contains("pf")||!e.target.files[0])return;const f=e.target.files[0],b=$("#fe .btn");b.disabled=true;$("#pk").textContent="Un instant…";
@@ -357,6 +383,8 @@ document.addEventListener("click",async e=>{
     case"prio":{const n=+b.dataset.n,w=wishes.find(w=>w.id===id);await store.save({id,prio:n===lv(w)?0:n});break}
     case"cat":document.activeElement?.blur();bcat=id;render();break;
     case"prof":profForm();break;
+    case"badd":addBra(id,b.dataset.v,true);break;
+    case"bdel":bra[id].splice(+b.dataset.n,1);drawBra("haut");drawBra("milieu");break;
     case"nobud":document.activeElement?.blur();bmin=bmax="";render();break;
     case"nopic":pic="";showPic();break;
     case"zoom":dlg.innerHTML=`<img class="big" src="${okPic(wishes.find(w=>w.id===id).photo)}" alt="Photo du cadeau"><button class="btn alt" data-a="close">Fermer</button>`;dlg.showModal();break;
